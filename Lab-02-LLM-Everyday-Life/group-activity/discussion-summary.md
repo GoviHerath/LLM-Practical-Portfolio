@@ -1,43 +1,27 @@
-# Discussion Summary – LLM Partner Collaboration & Critical Analysis
+# Discussion Summary – LLM Collaboration & Critical Critique
 
 **Module:** PUSL 3205 – Large Language Models and Generative AI  
 **Lab Session:** Lab 02 – AI in Everyday Challenges  
+**Assigned Challenge:** Group 2 – The Distracted Student  
 
 ---
 
-## 1. Collaboration Workflow with the LLM Partner
-* **LLM Engine Utilized:** Claude 3.5 Sonnet / OpenAI GPT-4o conversational interfaces.
-* **Prompt Engineering Strategy:**
-  * Adopted a structured role-prompting approach: Instructed the model to act as a *Lead Human-Centered Product Architect* specializing in IoT edge systems and student UX.
-  * Submitted the PUSL3205 Lab 2 specification for Group 1 (The Forgetful Student) along with known physical constraints of university life.
-* **Iterative Refinement:**
-  * *Iteration 1:* The model initially proposed a complex RFID antenna embedded into the student's backpack zipper.
-  * *Critique & Re-prompting:* The group rejected this as cost-prohibitive, bulky, and unrealistic for typical undergraduates. We steered the model toward accessible Bluetooth Low Energy (BLE) micro-tags and focused the LLM's core role on contextual schedule comprehension.
-  * *Iteration 2:* The model returned the refined CarryOn mobile architecture featuring dynamic checklist generation, geofenced alerts, and conversational querying.
+## 1. Prompting & Refinement Flow
+* **Prompt 1 (`01-prompt-focusflow-brief.png`):** Introduced PUSL3205 Lab 02 and Group 2 (*The Distracted Student*), asking the LLM to act as a product-development partner for **FocusFlow AI** (target user, LLM features, initial architecture).
+* **Response 1 (`02-llm-focusflow-concept.png`):** Framed student distraction around avoidance, fatigue, environmental interruptions, and comprehension friction, and defined the core persona and product direction.
+* **Prompt 2 (`03-prompt-focusflow-critique.png`) & Response 2 (`04-llm-focusflow-critique.png`):** Critically examined why webcam eye-tracking fails on privacy, battery, and shared-space grounds, and explored local quantized SLMs for semantic notification triage and task decomposition.
 
 ---
 
-## 2. Ideas Accepted vs. Ideas Discarded
+## 2. Decisions & Trade-Offs
 
-| Proposed Concept | Verdict | Rationale & Critical Evaluation |
+| Idea / Mechanism | Decision | Reason |
 |---|:---:|---|
-| Dynamic Timetable-to-Item Parsing | **Accepted** | Excellent application of LLM semantic understanding; solves the cognitive burden of manual checking. |
-| BLE Micro-Tag Proximity Tracking | **Accepted** | Highly affordable, universally supported across modern smartphones, and energy-efficient. |
-| Automated Backpack RFID Gate | **Discarded** | Impractical hardware burden, fragile wiring, and excessive cost for university students. |
-| Cloud-Hosted Schedule Synchronization | **Modified** | Replaced with localized on-device processing to prevent academic schedule and personal location leaks. |
+| Task breakdown & study helper (*Chuti*) | **Included** | Directly reduces avoidance and comprehension friction during study sessions. |
+| Local *Signal vs. Noise* triage | **Included** | Keeps important updates visible while holding distracting alerts until breaks. |
+| Webcam eye-tracking surveillance | **Rejected** | Intrusive for students, drains battery, and raises privacy/consent concerns. |
 
 ---
 
-## 3. Deep-Dive Group Reflection
-
-### A. Strengths of LLM-Assisted Product Design
-The LLM accelerated the divergent thinking phase substantially. It rapidly enumerated realistic student edge cases (e.g., rain contingencies, last-minute room relocations, printed coursework submission requirements) that would have required multiple user interview sessions to surface organically.
-
-### B. Limitations & Technical Hallucinations
-Left unconstrained, LLMs tend to propose "technologically magical" features without considering physical laws or engineering constraints. For example, it initially assumed indoor BLE signal strength (RSSI) would provide exact centimeter-level coordinates through thick reinforced concrete university walls. The team had to introduce realistic probabilistic zoning (RSSI window smoothing) to overcome physical signal multipath fading.
-
-### C. Impact on Independent Critical Thinking
-Partnering with the LLM transformed our role from passive writers to active critical editors. Every feature proposed by the AI had to be justified against three strict criteria:
-1. *Is the hardware affordable for a student?*
-2. *Does the LLM solve a genuine problem here, or is it decorative AI?*
-3. *Does this design compromise student privacy or agency?*
+## 3. Critical Reflection
+Using an LLM iteratively showed both its strengths in rapid framing/critique and the need for human judgment to keep the product practical, ethical, and tailored to real student study habits.
