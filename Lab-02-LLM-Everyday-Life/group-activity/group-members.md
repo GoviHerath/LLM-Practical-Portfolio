@@ -11,7 +11,7 @@
 
 | Name | Student ID | Role & Contributions |
 |---|:---:|---|
-| **H. H. M. G. S. Herath** | **30987** | **Lead Product & AI Concept Designer:** Framed the Group 2 distraction challenge, authored iterative LLM prompts, evaluated privacy/hardware trade-offs (webcam tracking vs. local SLM triage), created the FocusFlow + Chuti UI mock-up, and compiled Lab 02 documentation. |
+| **H. M. G. S. Herath** | **30987** | **Lead Product & AI Concept Designer:** Framed the Group 2 distraction challenge, authored iterative LLM prompts, evaluated privacy/hardware trade-offs (webcam tracking vs. local SLM triage), created the FocusFlow + Chuti UI mock-up, and compiled Lab 02 documentation. |
 
 ---
 
