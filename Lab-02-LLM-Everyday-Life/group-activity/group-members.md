@@ -1,21 +1,19 @@
-# Group Members & Role Distribution
+# Group Members & Role Specification
 
 **Module:** PUSL 3205 – Large Language Models and Generative AI  
 **Laboratory Session:** Lab 02 – AI in Everyday Challenges  
-**Challenge Track:** Group 1 – The Forgetful Student  
-**Project Name:** CarryOn – Context-Aware Campus Essentials Assistant  
+**Assigned Challenge:** Group 2 – The Distracted Student  
+**Product Name:** FocusFlow (Co-Pilot: Chuti)  
 
 ---
 
-## Team Roster & Individual Contributions
+## Contributor & Roles
 
-| # | Student Name | Student ID | Specific Responsibilities & Deliverables |
-|:---:|---|:---:|---|
-| **1** | **H. H. M. G. S. Herath** | **30987** | **System Architecture & Technical Scoping:** Defined the multi-modal contextual pipeline, formulated edge-case handling for university timetables, designed user interaction flows, conceptualized mobile prototype wireframes, and authored technical documentation and critical reflection. |
-| **2** | K. L. D. N. H. Gunathilaka | 35167 | **Prompt Engineering & Sensor Scoping:** Conducted iterative conversational sessions with the LLM partner, investigated hardware sensor trade-offs (BLE vs. NFC), and aggregated initial brainstorming outputs. |
+| Name | Student ID | Role & Contributions |
+|---|:---:|---|
+| **H. H. M. G. S. Herath** | **30987** | **Lead Product & AI Concept Designer:** Framed the Group 2 distraction challenge, authored iterative LLM prompts, evaluated privacy/hardware trade-offs (webcam tracking vs. local SLM triage), created the FocusFlow + Chuti UI mock-up, and compiled Lab 02 documentation. |
 
 ---
 
-## Collaboration Overview
-* Both members participated in weekly syncs to evaluate LLM recommendations against realistic campus constraints.
-* Work was reviewed iteratively to ensure clear separation of concerns between technical modeling, prompt iteration, and interface prototyping.
+## Assisted AI Use Note
+In line with PUSL3205 Assisted Work guidelines, an LLM partner was used to brainstorm product ideas, stress-test assumptions, and refine structure, while all final decisions, critiques, and documentation were reviewed and owned independently.
