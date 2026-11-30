@@ -25,7 +25,7 @@ This practical laboratory session focuses on the complete, ground-up implementat
 The model operates autoregressively, maximizing the sequence log-likelihood over a sequence of $T$ tokens $\mathbf{x} = (x_1, \dots, x_T)$:
 $$\mathcal{L}(\mathbf{x}) = \sum_{t=1}^T \log P(x_t \mid x_1, \dots, x_{t-1})$$
 
-```text
+```
                      Input Sequence (Batch, Time)
                                    │
                     ┌──────────────┴──────────────┐
@@ -60,7 +60,7 @@ $$\mathcal{L}(\mathbf{x}) = \sum_{t=1}^T \log P(x_t \mid x_1, \dots, x_{t-1})$$
                          Logits (Batch, Time, Vocab)
 
 
-
+```
 ### Core Equations
 
 1. **Scaled Dot-Product Attention with Causal Mask:**
