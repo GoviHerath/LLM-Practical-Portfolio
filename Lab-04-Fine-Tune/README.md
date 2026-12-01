@@ -1,6 +1,6 @@
 # Lab 04: Fine-Tuning an LLM using LoRA
 **Module:** PUSL3205 – Large Language Models and Generative AI  
-**Notebook:** `notebooks/Lab_Sheet_4_Fine_Tuning.ipynb` (Executed on CPU in Colab)
+**Notebook:** [Lab_Sheet_4_Fine_Tuning.ipynb](./notebooks/Lab_Sheet_4_Fine_Tuning.ipynb) (Executed on CPU in Colab)
 
 ---
 
@@ -12,20 +12,29 @@ Fine-tune a small instruction-tuned causal language model (`Qwen/Qwen2.5-0.5B-In
 
 ---
 
+## Repository Files & Evidence Links
+- **Notebook:** [notebooks/Lab_Sheet_4_Fine_Tuning.ipynb](./notebooks/Lab_Sheet_4_Fine_Tuning.ipynb)
+- **Adapter Config & Tokenizer:** [apex_lora_adapter](./apex_lora_adapter) ([adapter_config.json](./apex_lora_adapter/adapter_config.json), [tokenizer_config.json](./apex_lora_adapter/tokenizer_config.json), [chat_template.jinja](./apex_lora_adapter/chat_template.jinja), [Adapter README](./apex_lora_adapter/README.md))
+- **Results Data:** [gpu_info.json](./results/gpu_info.json), [training_dataset.json](./results/training_dataset.json), [metrics.json](./results/metrics.json), [comparison.csv](./results/comparison.csv), [comparison.md](./results/comparison.md), [score_summary.csv](./results/score_summary.csv)
+- **Result Charts:** [training_loss.png](./results/training_loss.png), [score_comparison.png](./results/score_comparison.png)
+- **Screenshots:** [gpu-check.png](./screenshots/gpu-check.png), [dataset.png](./screenshots/dataset.png), [training-log.png](./screenshots/training-log.png), [training2-log.jpg](./screenshots/training2-log.jpg), [trainingg.jpg](./screenshots/trainingg.jpg), [comparison.png](./screenshots/comparison.png)
+
+---
+
 ## Tasks and Implementation
 
 1. **Install Required Libraries:**  
    Installed `transformers`, `datasets`, `peft`, `trl`, `accelerate`, and `bitsandbytes`.
 
 2. **Check GPU Availability:**  
-   - **What GPU is available?** No GPU was available (`torch.cuda.is_available()` returned `False`), so fine-tuning ran on the CPU (`results/gpu_info.json`). Because 4-bit QLoRA with `bitsandbytes` requires a compatible NVIDIA GPU, plain LoRA was used instead.  
+   - **What GPU is available?** No GPU was available (`torch.cuda.is_available()` returned `False`), so fine-tuning ran on the CPU ([results/gpu_info.json](./results/gpu_info.json)). Because 4-bit QLoRA with `bitsandbytes` requires a compatible NVIDIA GPU, plain LoRA was used instead.  
    - **Why is a GPU useful for LLM fine-tuning?** Fine-tuning relies heavily on large matrix multiplications, which GPUs execute in parallel across many cores much faster than a CPU. GPU memory (VRAM) also holds model weights, activations, gradients, and optimizer states, which determines feasible model and batch sizes and makes 4-bit QLoRA valuable when VRAM is limited.
 
 3. **Choose Model:**  
    Selected `Qwen/Qwen2.5-0.5B-Instruct` (~494M base parameters), an instruction-tuned causal language model with chat template support and compatibility with current Hugging Face tools.
 
 4. **Create Domain Dataset:**  
-   Created **35 question-and-answer pairs** about a fictional computer shop, **Apex Computers** in Kandy (opening hours, contact details, laptop/component/peripheral pricing in LKR, warranty terms, delivery, payment/instalments, and repair/IT services), saved in `results/training_dataset.json` and formatted as chat `messages` (`system`, `user`, `assistant`).
+   Created **35 question-and-answer pairs** about a fictional computer shop, **Apex Computers** in Kandy (opening hours, contact details, laptop/component/peripheral pricing in LKR, warranty terms, delivery, payment/instalments, and repair/IT services), saved in [results/training_dataset.json](./results/training_dataset.json) and formatted as chat `messages` (`system`, `user`, `assistant`).
 
 5. **Configure LoRA (`PEFT`):**  
    Configured `LoraConfig` with `r=16`, `lora_alpha=32`, `lora_dropout=0.05`, `bias="none"`, `task_type="CAUSAL_LM"`, and target modules `["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"]`, resulting in 8,798,208 trainable parameters out of 502,830,976 total parameters (~1.75%).
@@ -44,8 +53,8 @@ Fine-tune a small instruction-tuned causal language model (`Qwen/Qwen2.5-0.5B-In
 - **Trainable Parameters:** 8,798,208 of 502,830,976 (~1.75%)
 - **Training Epochs / Steps:** 4 epochs / 36 steps (batch size 4, learning rate `2e-4`)
 - **Training Time:** 982.2 seconds (~16.37 minutes)
-- **Training Loss:** Started at `4.7941` (Step 1) and ended at `0.5337` (Step 36) (`results/training_loss.png`, `screenshots/training-log.png`)
-- **Saved Adapter Size:** ~46.8 MB (`apex_lora_adapter/`)
+- **Training Loss:** Started at `4.7941` (Step 1) and ended at `0.5337` (Step 36) ([results/training_loss.png](./results/training_loss.png), [screenshots/training-log.png](./screenshots/training-log.png))
+- **Saved Adapter Size:** ~46.8 MB ([apex_lora_adapter](./apex_lora_adapter))
 
 ### Score Summary (Keyword Check)
 
@@ -56,7 +65,7 @@ Fine-tune a small instruction-tuned causal language model (`Qwen/Qwen2.5-0.5B-In
 | **D. General knowledge** | 2 | 2 | 2 |
 | **Total** | **5** | **5** | **11** |
 
-*(Group C—not in training data—is inspected qualitatively rather than by keyword score; full outputs are in `results/comparison.csv` and `results/comparison.md`, and plots in `results/score_comparison.png` and `screenshots/comparison.png`.)*
+*(Group C—not in training data—is inspected qualitatively rather than by keyword score; full outputs are in [results/comparison.csv](./results/comparison.csv) and [results/comparison.md](./results/comparison.md), and plots in [results/score_comparison.png](./results/score_comparison.png) and [screenshots/comparison.png](./screenshots/comparison.png).)*
 
 ---
 
