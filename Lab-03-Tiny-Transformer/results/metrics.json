@@ -1,9 +1,0 @@
-{
-  "parameters": 818432,
-  "train_loss": 1.6659,
-  "val_loss": 1.6342,
-  "val_perplexity": 5.126,
-  "val_bits_per_char": 2.358,
-  "random_guess_perplexity": 68,
-  "training_minutes": 0.34
-}
