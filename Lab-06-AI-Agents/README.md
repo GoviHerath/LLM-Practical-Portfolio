@@ -23,11 +23,11 @@ Built tool-using desktop and memory-enabled agents powered by a local LLM (`llam
 
 ```mermaid
 flowchart TD
-    A["User Request"] --> B["Messages: System Prompt + Memory + Request"]
-    B --> C["LLM with Tools Attached (llama3.2:3b)"]
-    C -->|"Asks for a tool"| D["Run Tool (Calculator, Files, System, Memory)"]
-    D -->|"Tool result added to messages"| C
-    C -->|"Normal text answer"| E["Answer to User"]
+    Prompt["User Input / Task Query"] --> Context["Context Assembler (System Instructions + Memory)"]
+    Context --> AgentCore["Local LLM Reasoning Engine (Llama 3.2 3B)"]
+    AgentCore -->|"Tool invocation required"| Executor["Action Executor (OS / GUI / Memory Tools)"]
+    Executor -->|"Observation / Tool output"| AgentCore
+    AgentCore -->|"Task complete"| Output["Final Synthesized Response"]]
 ```
 
 ### Steps
