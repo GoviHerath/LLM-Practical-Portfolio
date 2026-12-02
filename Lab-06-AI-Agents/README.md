@@ -9,7 +9,7 @@
 ## Laboratory Session
 
 **Lab 06 – Tool-Using AI Agents & Memory**  
-Built tool-using desktop and memory-enabled agents powered by a local LLM (`llama3.2:3b` via Ollama), combining tool selection/execution with conversational context and persistent SQLite storage (`agent_memory.db`).
+Built tool-using desktop and memory-enabled agents powered by a local LLM (`llama3.2:3b` via Ollama), combining tool selection and execution with conversational context and persistent SQLite storage (`agent_memory.db`).
 
 ---
 
@@ -27,7 +27,7 @@ flowchart TD
     Context --> AgentCore["Local LLM Reasoning Engine (Llama 3.2 3B)"]
     AgentCore -->|"Tool invocation required"| Executor["Action Executor (OS / GUI / Memory Tools)"]
     Executor -->|"Observation / Tool output"| AgentCore
-    AgentCore -->|"Task complete"| Output["Final Synthesized Response"]]
+    AgentCore -->|"Task complete"| Output["Final Synthesized Response"]
 ```
 
 ### Steps
