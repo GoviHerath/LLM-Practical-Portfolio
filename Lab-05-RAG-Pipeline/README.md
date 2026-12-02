@@ -14,7 +14,23 @@ A local Retrieval-Augmented Generation workflow built with Python 3.12 (`rag_env
 ---
 
 ## Tasks and Implementation
+```mermaid
+flowchart LR
+    subgraph IndexFlow["Document Indexing (ingest.py)"]
+        Docs["Course & Uploaded Files (PDF / DOCX / TXT)"] --> Parser["Text Extraction & Chunking"]
+        Parser --> Embedder["Embedding Model (qwen3-embedding:0.6b)"]
+        Embedder --> VectorDB[("ChromaDB Store")]
+    end
 
+    subgraph QueryFlow["Answer Generation (rag_pipeline.py / app.py)"]
+        Query["Student Question"] --> QEmbed["Embed Query"]
+        QEmbed --> Retriever["Top-K Chunk Retrieval"]
+        VectorDB -.-> Retriever
+        Retriever --> PromptCtx["Grounded Context + Question"]
+        PromptCtx --> GenLLM["Local Generator (llama3.2:3b via Ollama)"]
+        GenLLM --> FinalAns["Response with Source Citations"]
+    end
+```
 ### Steps
 
 | # | Step | What was done |
