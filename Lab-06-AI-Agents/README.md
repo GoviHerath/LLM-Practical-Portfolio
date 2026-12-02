@@ -21,6 +21,15 @@ Built tool-using desktop and memory-enabled agents powered by a local LLM (`llam
 3. **Execute Tool:** Runs Python functions (`subprocess`, `pyautogui`, `os`, `platform`, `sqlite3`) and captures the output.
 4. **Return Result:** Prints the tool result and completes the response.
 
+```mermaid
+flowchart TD
+    A["User Request"] --> B["Messages: System Prompt + Memory + Request"]
+    B --> C["LLM with Tools Attached (llama3.2:3b)"]
+    C -->|"Asks for a tool"| D["Run Tool (Calculator, Files, System, Memory)"]
+    D -->|"Tool result added to messages"| C
+    C -->|"Normal text answer"| E["Answer to User"]
+```
+
 ### Steps
 
 | # | Step | What was done |
