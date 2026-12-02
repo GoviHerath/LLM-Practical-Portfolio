@@ -1,23 +1,47 @@
-#  LLM Practical Portfolio
-
-**Module:** PUSL 3205 – Large Language Models and Generative AI  
-**Author:** Govi Herath (M G S Herath) · [`@GoviHerath`](https://github.com/GoviHerath)  
-**Focus:** BSc (Hons) in Data Science · Applied Machine Learning, Transformers, RAG & AI Agents  
-
----
-
-## 📌 Overview
-
-This portfolio documents my end-to-end practical implementation across **Labs 01 through 06** for **PUSL 3205**. Each laboratory module includes structured implementation, experimental verification, execution evidence/screenshots, and technical notes reflecting how language model capabilities evolve from statistical baselines and transformer internals to grounded retrieval pipelines and stateful tool-using agents.
-
----
-
-## 🔄 End-to-End Portfolio Progression
-
-```mermaid
-flowchart LR
-    L1["Lab 01<br/>ML Baselines"] --> L2["Lab 02<br/>Applied Prompting"]
-    L2 --> L3["Lab 03<br/>Tiny Transformer"]
-    L3 --> L4["Lab 04<br/>Fine-Tuning"]
-    L4 --> L5["Lab 05<br/>Local RAG (ChromaDB + Ollama)"]
-    L5 --> L6["Lab 06<br/>AI Agents + SQLite Memory"]
+<table width="100%">
+  <tr>
+    <td width="50%" valign="top">
+      <h3><a href="./Lab-01-Machine-Learning">🧪 Lab 01 · Machine Learning</a></h3>
+      <p><b>Baselines & Error Analysis</b></p>
+      <p>Classical text/tabular classification baselines and lexical limitation analysis.</p>
+      <a href="./Lab-01-Machine-Learning"><img src="https://img.shields.io/badge/Status-Complete-22c55e?style=flat-square" alt="Status"></a>
+      <a href="./Lab-01-Machine-Learning"><img src="https://img.shields.io/badge/Open-Lab%2001-blue?style=flat-square" alt="Open"></a>
+    </td>
+    <td width="50%" valign="top">
+      <h3><a href="./Lab-02-LLMs-in-Everyday-Life">💡 Lab 02 · Everyday LLMs</a></h3>
+      <p><b>Prompt Workflows & Review</b></p>
+      <p>Applied prompt engineering for task acceleration and practical output auditing.</p>
+      <a href="./Lab-02-LLMs-in-Everyday-Life"><img src="https://img.shields.io/badge/Status-Complete-22c55e?style=flat-square" alt="Status"></a>
+      <a href="./Lab-02-LLMs-in-Everyday-Life"><img src="https://img.shields.io/badge/Open-Lab%2002-blue?style=flat-square" alt="Open"></a>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <h3><a href="./Lab-03-Tiny-Transformer">⚙️ Lab 03 · Tiny Transformer</a></h3>
+      <p><b>Architecture & Attention</b></p>
+      <p>Token embeddings, self-attention blocks, and next-token generation from scratch.</p>
+      <a href="./Lab-03-Tiny-Transformer"><img src="https://img.shields.io/badge/Status-Complete-22c55e?style=flat-square" alt="Status"></a>
+      <a href="./Lab-03-Tiny-Transformer"><img src="https://img.shields.io/badge/Open-Lab%2003-blue?style=flat-square" alt="Open"></a>
+    </td>
+    <td width="50%" valign="top">
+      <h3><a href="./Lab-04-Fine-Tuning">🎯 Lab 04 · Model Fine-Tuning</a></h3>
+      <p><b>Domain Adaptation & Evaluation</b></p>
+      <p>Adapting model outputs to domain schemas and testing hallucination vs. factual loss.</p>
+      <a href="./Lab-04-Fine-Tuning"><img src="https://img.shields.io/badge/Status-Complete-22c55e?style=flat-square" alt="Status"></a>
+      <a href="./Lab-04-Fine-Tuning"><img src="https://img.shields.io/badge/Open-Lab%2004-blue?style=flat-square" alt="Open"></a>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <h3><a href="./Lab-05-RAG-Pipeline">📚 Lab 05 · Local RAG Pipeline</a></h3>
+      <p><b>Ollama + ChromaDB + Grounding</b></p>
+      <p>Document ingestion, vector embeddings (qwen3-0.6b), and cited local generation.</p>
+      <a href="./Lab-05-RAG-Pipeline"><img src="https://img.shields.io/badge/Status-Complete-22c55e?style=flat-square" alt="Status"></a>
+      <a href="./Lab-05-RAG-Pipeline"><img src="https://img.shields.io/badge/Open-Lab%2005-blue?style=flat-square" alt="Open"></a>
+    </td>
+    <td width="50%" valign="top">
+      <h3><a href="./Lab-06-AI-Agents">🤖 Lab 06 · AI Agents & Memory</a></h3>
+      <p><b>Desktop Tools + Persistent SQLite</b></p>
+      <p>Tool calling, OS automation, stateful memory verification, and safe argument parsing.</p>
+      <a href="./Lab-06-AI-Agents"><img src="https://img.shields.io/badge/Status-Complete-22c55e?style=flat-square" alt="Status"></a>
+      <a href="./Lab-06-AI-Agents"><img src="
