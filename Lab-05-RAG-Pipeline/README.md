@@ -14,23 +14,38 @@ A local Retrieval-Augmented Generation workflow built with Python 3.12 (`rag_env
 ---
 
 ## Tasks and Implementation
+
 ```mermaid
-flowchart LR
-    subgraph IndexFlow["Document Indexing (ingest.py)"]
-        Docs["Course & Uploaded Files (PDF / DOCX / TXT)"] --> Parser["Text Extraction & Chunking"]
-        Parser --> Embedder["Embedding Model (qwen3-embedding:0.6b)"]
-        Embedder --> VectorDB[("ChromaDB Store")]
+graph TD
+    classDef stage fill:#f8fafc,stroke:#334155,stroke-width:1.5px,color:#0f172a;
+    classDef storage fill:#e0f2fe,stroke:#0284c7,stroke-width:2px,color:#0369a1;
+    classDef core fill:#f1f5f9,stroke:#475569,stroke-width:1.5px,color:#1e293b;
+
+    subgraph Phase1["1. Local Ingestion & Vectorization (ingest.py)"]
+        RawDocs["Academic Materials<br/>(Week 1.pdf, Week 2.pdf, Dynamic Uploads)"]:::stage
+        PreProcess["PyMuPDF Document Parser<br/>& Character-Level Text Splitter"]:::stage
+        EmbedCompute["Dense Vector Encoding<br/>(qwen3-embedding:0.6b via Ollama)"]:::stage
+        RawDocs --> PreProcess --> EmbedCompute
     end
 
-    subgraph QueryFlow["Answer Generation (rag_pipeline.py / app.py)"]
-        Query["Student Question"] --> QEmbed["Embed Query"]
-        QEmbed --> Retriever["Top-K Chunk Retrieval"]
-        VectorDB -.-> Retriever
-        Retriever --> PromptCtx["Grounded Context + Question"]
-        PromptCtx --> GenLLM["Local Generator (llama3.2:3b via Ollama)"]
-        GenLLM --> FinalAns["Response with Source Citations"]
+    ChromaDB[("Persistent Vector Index<br/>ChromaDB Local Storage")]:::storage
+    EmbedCompute -->|Store Embeddings & Metadata| ChromaDB
+
+    subgraph Phase2["2. Interactive Inference & Synthesis (rag_pipeline.py / app.py)"]
+        Client["Student Query Interface<br/>(Streamlit Web UI / CLI)"]:::stage
+        VectorSearch["Similarity Search &<br/>Source Document Retrieval"]:::stage
+        Augment["System Context Builder<br/>(Grounded Chunks + Prompt)"]:::stage
+        LLMEngine["Local LLM Generation<br/>(llama3.2:3b @ temperature=0)"]:::stage
+        Output["Cited Knowledge Response<br/>(Answers + File Source References)"]:::stage
+
+        Client --> VectorSearch
+        ChromaDB -.->|Extract Top-K Context| VectorSearch
+        VectorSearch --> Augment
+        Augment --> LLMEngine
+        LLMEngine --> Output
     end
 ```
+
 ### Steps
 
 | # | Step | What was done |
