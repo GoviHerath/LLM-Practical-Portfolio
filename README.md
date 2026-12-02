@@ -8,7 +8,7 @@
 
 ## Overview
 
-This repository presents my practical laboratory work across **Labs 01 through 06** for **PUSL 3205**. Each lab module is organised into its own directory with structured implementation files, experimental runs, verification evidence, and technical documentation tracing how language model systems progress from baseline models to retrieval-grounded pipelines and tool-using agents.
+This repository presents my practical laboratory work across **Labs 01 through 06** for **PUSL 3205**. Each lab module is organised into its own directory containing structured implementation files, experimental notebooks/scripts, verification evidence, and technical documentation tracing how language model systems progress from statistical baselines to retrieval-grounded architectures and tool-using agents.
 
 ---
 
@@ -72,11 +72,28 @@ This repository presents my practical laboratory work across **Labs 01 through 0
 ```text
 LLM-Practical-Portfolio/
 ├── Lab-01-Machine-Learning/
+│   ├── notebooks/
+│   ├── screenshots/
+│   └── README.md
 ├── Lab-02-LLMs-in-Everyday-Life/
+│   ├── assets/
+│   └── README.md
 ├── Lab-03-Tiny-Transformer/
+│   ├── notebooks/
+│   ├── screenshots/
+│   └── README.md
 ├── Lab-04-Fine-Tuning/
+│   ├── notebooks/
+│   ├── screenshots/
+│   └── README.md
 ├── Lab-05-RAG-Pipeline/
 │   ├── app/
+│   │   ├── ingest.py
+│   │   ├── rag_pipeline.py
+│   │   ├── app.py
+│   │   ├── data/
+│   │   └── requirements.txt
+│   ├── screenshots/
 │   └── README.md
 ├── Lab-06-AI-Agents/
 │   ├── agent/
@@ -85,6 +102,11 @@ LLM-Practical-Portfolio/
 │   │   ├── memory_store.py
 │   │   └── mem_agent.py
 │   ├── screenshots/
+│   │   ├── part-a-calculator-agent.png
+│   │   ├── exercise-1-3.png
+│   │   ├── exercise-4-6.png
+│   │   ├── part-b-no-memory.png
+│   │   └── part-b-memory.png
 │   └── README.md
 ├── Final-Reflection.md
 └── README.md
