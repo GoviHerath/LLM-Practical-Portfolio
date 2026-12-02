@@ -1,7 +1,7 @@
 # LLM Practical Portfolio
 
 **Module:** PUSL 3205 – Large Language Models and Generative AI  
-**Author:** Govi Herath (M G S Herath) · [`@GoviHerath`](https://github.com/GoviHerath)  
+**Author:** M G S Herath · [`@GoviHerath`](https://github.com/GoviHerath)  
 **Focus:** BSc (Hons) in Data Science · Machine Learning, Transformers, RAG & AI Agents  
 
 ---
