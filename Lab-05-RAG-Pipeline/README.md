@@ -66,4 +66,39 @@ ollama pull llama3.2:3b
 ollama list
 ```
 
-### Step 3:
+### Step 3: Ingest Course Documents (`Week 1.pdf` & `Week 2.pdf`)
+Place course PDFs inside `app/documents/` and run:
+```powershell
+python ingest.py
+```
+
+### Step 4: Run CLI RAG Assistant
+```powershell
+python rag_pipeline.py
+```
+Type `exit` when finished testing queries in the terminal.
+
+### Step 5: Run Streamlit Web Application
+```powershell
+streamlit run app.py
+```
+Open [http://localhost:8501](http://localhost:8501) in the browser to ask questions or upload additional documents from the sidebar.
+
+---
+
+## 5. Verification & Experimental Observations
+
+- [01-ollama-list.png](https://github.com/GoviHerath/LLM-Practical-Portfolio/blob/main/Lab-05-RAG-Pipeline/screenshots/01-ollama-list.png) — **Ollama Model Inventory:** Confirms local availability of `qwen3-embedding:0.6b` and `llama3.2:3b` in the Ollama model registry.
+- [02-chromadb-check.png](https://github.com/GoviHerath/LLM-Practical-Portfolio/blob/main/Lab-05-RAG-Pipeline/screenshots/02-chromadb-check.png) — **ChromaDB Environment Check:** Verifies `chromadb` imports cleanly inside the active `rag_env` environment.
+- [03-ingest-output.png](https://github.com/GoviHerath/LLM-Practical-Portfolio/blob/main/Lab-05-RAG-Pipeline/screenshots/03-ingest-output.png) — **Document Ingestion & Chunking:** Shows `ingest.py` loading `app/documents/` (`68` document pages/sections across `Week 1.pdf` and `Week 2.pdf`), producing `57` text chunks, and updating `ChromaDB`.
+- [04-cli-chat.png](https://github.com/GoviHerath/LLM-Practical-Portfolio/blob/main/Lab-05-RAG-Pipeline/screenshots/04-cli-chat.png) — **CLI Retrieval & Grounded Generation:** Demonstrates CLI queries (including *"What is tokenization?"* and *"What is self-attention?"*) returning context-grounded explanations along with cited source PDFs and page numbers.
+- [05-streamlit-chat.png](https://github.com/GoviHerath/LLM-Practical-Portfolio/blob/main/Lab-05-RAG-Pipeline/screenshots/05-streamlit-chat.png) — **Streamlit Web Chat Interface:** Verifies end-to-end question answering in the browser UI (such as explaining self-attention with `Q`, `K`, and `V` matrices and advantages over RNNs).
+- [06-streamlit-pdf-upload.png](https://github.com/GoviHerath/LLM-Practical-Portfolio/blob/main/Lab-05-RAG-Pipeline/screenshots/06-streamlit-pdf-upload.png) — **Dynamic Document Upload & Indexing:** Demonstrates uploading an additional file (`Lab sheet 3.pdf`) via the Streamlit sidebar and indexing new chunks (`Added 2 chunks from Lab sheet 3.pdf!`) into the active vector store.
+
+---
+
+## 6. Key Engineering Takeaways & Limitations
+
+- **Chunking vs. Granularity Trade-off:** Splitting documents into chunks balances context completeness against retrieval precision; tuning `chunk_size` and `chunk_overlap` directly affects which passages are retrieved for specific definitions or formulas.
+- **Deprecations & Local Hardware Constraints:** `langchain-community` emits deprecation warnings in favor of standalone integration packages, and first-time model loading/embedding on CPU/local memory introduces noticeable startup latency before subsequent queries speed up.
+- **Scope of Evidence:** Answers are constrained to the indexed course files and any files uploaded during a session rather than live web search.
